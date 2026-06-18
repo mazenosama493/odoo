@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="client_tree_view" model="ir.ui.view">
+        <field name="name">client.tree.view</field>
+        <field name="model">client</field>
+        <field name="arch" type="xml">
+            <tree string="Clients">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="client_form_view" model="ir.ui.view">
+        <field name="name">client.form.view</field>
+        <field name="model">client</field>
+        <field name="arch" type="xml">
+            <form string="Client">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Client Name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. John Doe"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="email" placeholder="e.g. john@example.com"/>
+                            <field name="phone" placeholder="e.g. +1 123 456 7890"/>
+                        </group>
+                        <group>
+                            <field name="properties_ids" 
+                                   widget="many2many_tags" 
+                                   options="{'no_create': True}" 
+                                   placeholder="Select properties..."/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="client_search_view" model="ir.ui.view">
+        <field name="name">client.search.view</field>
+        <field name="model">client</field>
+        <field name="arch" type="xml">
+            <search string="Search Clients">
+                <field name="name" string="Name"/>
+                <field name="email" string="Email"/>
+                <field name="phone" string="Phone"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_client" model="ir.actions.act_window">
+        <field name="name">Clients</field>
+        <field name="res_model">client</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="client_search_view"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Client!
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_client"
+              name="Clients List"
+              action="action_client"
+              parent="clients_menu" 
+              sequence="10"/>
+
+</odoo>

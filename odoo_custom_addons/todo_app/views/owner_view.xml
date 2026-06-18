@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="owner_tree_view" model="ir.ui.view">
+        <field name="name">owner.tree.view</field>
+        <field name="model">owner</field>
+        <field name="arch" type="xml">
+            <tree string="Owners">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="owner_form_view" model="ir.ui.view">
+        <field name="name">owner.form.view</field>
+        <field name="model">owner</field>
+        <field name="arch" type="xml">
+            <form string="Owner">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Owner Name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Mazen Osama"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                        <group>
+                            <field name="properties_ids" 
+                                   widget="many2many_tags" 
+                                   options="{'no_create': True}" 
+                                   placeholder="Select properties..."/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="owner_search_view" model="ir.ui.view">
+        <field name="name">owner.search.view</field>
+        <field name="model">owner</field>
+        <field name="arch" type="xml">
+            <search string="Search Owners">
+                <field name="name" string="Name"/>
+                <field name="email" string="Email"/>
+                <field name="phone" string="Phone"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_owner" model="ir.actions.act_window">
+        <field name="name">Owners</field>
+        <field name="res_model">owner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="owner_search_view"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Owner!
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_owner"
+              name="Owners List"
+              action="action_owner"
+              parent="owners_menu" 
+              sequence="10"/>
+
+</odoo>
